@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polar Hook - Ice Fishing Challenge</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="title-card">
+        <h1>Polar Hook</h1>
+        <p>Drop the line, time the hook, and keep the tension steady to haul in the catch.</p>
+      </header>
+
+      <section class="hud" aria-label="game hud">
+        <div class="hud-item">
+          <span class="label">Score</span>
+          <span class="value" id="score">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="label">Streak</span>
+          <span class="value" id="streak">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="label">Multiplier</span>
+          <span class="value" id="multiplier">1x</span>
+        </div>
+        <div class="hud-item">
+          <span class="label">Difficulty</span>
+          <span class="value" id="difficultyLabel">Normal</span>
+        </div>
+        <div class="hud-controls">
+          <button id="pauseBtn" aria-label="Pause">Pause</button>
+          <button id="soundBtn" aria-label="Sound">Sound On</button>
+        </div>
+      </section>
+
+      <section class="game-shell">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="game canvas"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="panel start" id="startPanel">
+            <h2>Polar Hook</h2>
+            <p>Choose a difficulty and drop a line into the frozen lake.</p>
+            <label class="difficulty">
+              <span>Difficulty</span>
+              <select id="difficultySelect">
+                <option value="easy">Easy</option>
+                <option value="normal" selected>Normal</option>
+                <option value="hard">Hard</option>
+              </select>
+            </label>
+            <div class="panel-actions">
+              <button id="playBtn">Play</button>
+              <button id="howBtn">How to Play</button>
+            </div>
+          </div>
+
+          <div class="panel end hidden" id="endPanel">
+            <h2>Catch of the Day</h2>
+            <p class="end-score">Score: <span id="finalScore">0</span></p>
+            <p class="end-best">Best: <span id="bestScore">0</span></p>
+            <div class="panel-actions">
+              <button id="restartBtn">Restart</button>
+              <button id="endHowBtn">How to Play</button>
+            </div>
+          </div>
+
+          <div class="panel pause hidden" id="pausePanel">
+            <h2>Paused</h2>
+            <p>Take a breath. The lake isn't going anywhere.</p>
+            <button id="resumeBtn">Resume</button>
+          </div>
+        </div>
+
+        <div class="bite-banner hidden" id="biteBanner">
+          <p>BITE!</p>
+          <div class="bite-meter">
+            <div class="bite-meter-fill" id="biteMeter"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tension-shell">
+        <div class="tension-label">Tension</div>
+        <div class="tension-bar">
+          <div class="safe-zone"></div>
+          <div class="tension-fill" id="tensionFill"></div>
+        </div>
+      </section>
+
+      <section class="mobile-controls" aria-label="mobile controls">
+        <button id="dropBtn">Drop / Hook</button>
+        <button id="reelBtn">Reel</button>
+      </section>
+    </main>
+
+    <div class="modal hidden" id="howModal" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+      <div class="modal-content">
+        <h2 id="howTitle">How to Play</h2>
+        <ul>
+          <li>Press Space or Drop to lower the hook. Wait patiently for a bite.</li>
+          <li>When you see “BITE!”, hit Space quickly to hook the fish.</li>
+          <li>During reeling, keep the tension bar inside the green zone using Space/ArrowUp.</li>
+          <li>Small fish are worth 10, medium 25, big 50. Junk costs 15 points and resets streak.</li>
+          <li>Every 3 successful catches increases the multiplier by 0.5 up to 3x.</li>
+          <li>Esc pauses, Sound button toggles audio. Touch buttons mirror controls on mobile.</li>
+          <li>Break the line or miss three times and the outing ends—aim for a new best score!</li>
+        </ul>
+        <button id="closeHow">Close</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
